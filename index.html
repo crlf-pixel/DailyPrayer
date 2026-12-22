@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f3e8">
+<meta name="description" content="A private, personal daily prayer companion.">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>Prayer</title>
+<script src="./logic.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<header><a href="#home" class="brand" aria-label="Prayer home"><img src="./assets/icon-192.png" alt="" width="52" height="52">Prayer</a><button id="settingsNav" class="nav-button" type="button">Settings</button></header>
+<main>
+<section id="home">
+  <img class="hero" src="./assets/angel-bridge.png" alt="A guardian angel gently guiding two children across a stone bridge." width="900" height="600">
+  <div class="welcome">
+    <div id="dateLabel" class="date"></div>
+    <h1 id="greeting">Welcome</h1>
+    <p id="message">If you have 20 minutes to devote to prayer, connect now by pressing this link.</p>
+    <a class="primary" id="pray" href="#" target="_blank" rel="noopener noreferrer">Begin today's prayer <span aria-hidden="true">↗</span></a>
+    <p id="status" role="status" class="note"></p>
+  </div>
+  <section class="streak card" aria-label="Prayer statistics">
+    <h2>Consecutive days prayed</h2><div id="current" class="number">0</div>
+    <div class="substats"><div><strong id="best">0</strong><span>Best streak</span></div><div><strong id="total">0</strong><span>Total days</span></div></div>
+  </section>
+  <button id="historyNav" class="secondary full">Prayer history / correct a date</button>
+</section>
+<section id="settings" hidden>
+ <button class="back" type="button">← Home</button>
+ <h1>Settings</h1>
+ <form id="settingsForm" class="card">
+  <label for="url">Prayer website</label><input id="url" type="url" required spellcheck="false" autocomplete="off">
+  <label for="zone">Time zone</label><select id="zone"><option value="America/Chicago">Omaha (Central time)</option><option value="device">Phone's local time</option><option value="America/New_York">Eastern time</option><option value="America/Denver">Mountain time</option><option value="America/Los_Angeles">Pacific time</option></select>
+  <button class="primary" type="submit">Save settings</button><p id="settingsStatus" role="status" class="note"></p>
+ </form>
+ <div class="card"><h2>Daily reminder</h2><p>Use your phone's Clock app to set a daily alarm at 9 PM, or a time you prefer.</p></div>
+ <div class="card"><h2>Your privacy</h2><p>Prayer dates and settings stay in this browser on this phone. No account or notification permissions are needed. Clearing browser data can erase your history.</p><p>The devotion opens a separate website. Its privacy practices may differ.</p></div>
+</section>
+<section id="history" hidden>
+ <button class="back" type="button">← Home</button>
+ <h1>Prayer history</h1>
+ <div class="card">
+ <label for="historyDate">Choose a date</label><input id="historyDate" type="date">
+ <p id="historyValue" class="history-value" role="status"></p>
+ <div class="choice"><button id="yes" type="button" class="primary">Yes, prayed</button><button id="no" type="button" class="secondary">No prayer completed</button></div>
+ <p id="historyStatus" role="status" class="note"></p>
+ </div>
+ <div class="card"><h2>Recent days</h2><ul id="recent"></ul></div>
+</section>
+</main>
+<footer>Prayer · Version 1.2</footer>
+</div>
+</body></html>
